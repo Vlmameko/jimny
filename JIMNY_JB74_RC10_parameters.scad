@@ -165,3 +165,49 @@ show_powertrain_envelopes = true;
 show_electronics_envelopes = true;
 show_id_labels = false;
 show_ground_reference = false;
+
+/* [Phase C - reference basis and provisional packaging] */
+// The v0.3 library remains in its wheelbase-midpoint coordinate frame.
+// Phase C applies this derived transform so the rear axle centre is [0,0,0].
+phase_c_x_datum_shift = -rear_axle_x;
+phase_c_z_datum_shift = -rear_wheel_z;
+
+// User-approved Japanese catalogue target for the Phase C body envelope.
+// These do not replace the legacy UK values used by earlier body files.
+// Phase C intentionally does not consume legacy overall_length_with_spare.
+phase_c_body_length_to_bumpers = 355;
+phase_c_body_max_height = 173;
+
+// Display-only/provisional envelopes; no hardware model has been selected.
+phase_c_differential_envelope = [40, 42, 26]; // ASSUMPTION
+phase_c_axle_tube_diameter = 8; // ASSUMPTION
+phase_c_driveshaft_display_diameter = 2; // visual centerline only
+phase_c_servo_envelope = [35, 20, 20]; // ASSUMPTION
+phase_c_servo_centre_legacy = [77.5, -35, 65]; // ASSUMPTION
+phase_c_battery_centre_legacy = [-32.5, 40, 50]; // ASSUMPTION
+phase_c_battery_service_lift = 60; // ASSUMPTION, body-off removal path
+phase_c_esc_centre_legacy = [-2.5, -35, 50]; // ASSUMPTION
+phase_c_receiver_centre_legacy = [-42.5, -38, 52]; // ASSUMPTION
+phase_c_spare_tyre_centre_legacy = [-182.5, 0, 110]; // ESTIMATED from side/rear references
+phase_c_steering_angle_assumption = 25; // degrees; sweep visualization only
+phase_c_wheel_travel_assumption = 12; // mm each way; sweep visualization only
+phase_c_link_display_diameter = 0.8; // visual centerline only
+
+phase_c_id_origin = "DAT-REAR-AXLE";
+phase_c_id_front_diff = "DIF-F-ENV";
+phase_c_id_rear_diff = "DIF-R-ENV";
+phase_c_id_front_axle_envelope = "AXL-F-ENV";
+phase_c_id_rear_axle_envelope = "AXL-R-ENV";
+phase_c_id_steering_servo = "STR-SERVO-ENV";
+phase_c_id_battery_service = "BATTERY-BODY-OFF-LIFT";
+phase_c_id_front_shaft_route = "DRV-SHAFT-F-CENTERLINE";
+phase_c_id_rear_shaft_route = "DRV-SHAFT-R-CENTERLINE";
+phase_c_id_front_steer_sweep = "MOT-F-STEER-SWEEP";
+phase_c_id_front_travel_sweep = "MOT-F-TRAVEL-SWEEP";
+phase_c_id_rear_travel_sweep = "MOT-R-TRAVEL-SWEEP";
+
+/* [Phase C - display] */
+phase_c_show_axle_envelopes = true;
+phase_c_show_motion_envelopes = true;
+phase_c_show_service_envelopes = true;
+phase_c_show_spare_wheel = true;
